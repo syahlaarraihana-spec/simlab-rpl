@@ -7,7 +7,8 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <form action="{{ route('barang.store') }}" method="POST" class="bg-white rounded-xl shadow p-5">
+            <form action="{{ route('barang.store') }}" method="POST" enctype="multipart/form-data"
+                class="bg-white rounded-xl shadow p-5">
                 @csrf
                 @include('barang._form')
                 <div class="mt-5 flex gap-2">

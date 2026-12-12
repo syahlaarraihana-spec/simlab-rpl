@@ -72,4 +72,24 @@
         @error('spesifikasi')
         <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
     </div>
+
+    <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-1">Foto Barang (opsional, jpg/png/webp, maks 2 MB)</label>
+
+        @if ($b?->foto)
+            <div class="mb-2 flex items-center gap-4">
+                <img src="{{ asset('storage/' . $b->foto) }}" alt="{{ $b->nama_barang }}"
+                    class="h-24 w-24 object-cover rounded-lg border">
+                <label class="inline-flex items-center gap-2 text-sm text-rose-600">
+                    <input type="checkbox" name="hapus_foto" value="1">
+                    Hapus foto ini
+                </label>
+            </div>
+        @endif
+
+        <input type="file" name="foto" accept="image/png,image/jpeg,image/webp"
+            class="w-full border rounded-lg px-3 py-2">
+        @error('foto')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
+    </div>
 </div>

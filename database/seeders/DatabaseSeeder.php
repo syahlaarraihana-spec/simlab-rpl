@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\Kategori;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,6 +16,10 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'role' => 'laboran',
         ]);
+
+        Kategori::create(['nama_kategori' => 'Laptop']);
+        Kategori::create(['nama_kategori' => 'Jaringan']);
+        Kategori::create(['nama_kategori' => 'Aksesoris']);
 
         User::create([
             'nis_nip' => '2526001',
