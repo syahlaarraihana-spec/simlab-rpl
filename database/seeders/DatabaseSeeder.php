@@ -2,20 +2,35 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $now = now();
+        User::create([
+            'nis_nip' => '198001012005011001',
+            'name' => 'Laboran RPL',
+            'email' => 'laboran@simlab.test',
+            'password' => 'password',
+            'role' => 'laboran',
+        ]);
 
-        DB::table('kategoris')->insert([
-            ['nama_kategori' => 'Komputer & Laptop', 'deskripsi' => 'Laptop dan PC praktik', 'created_at' => $now, 'updated_at' => $now],
-            ['nama_kategori' => 'Perangkat Jaringan', 'deskripsi' => 'Router, switch, access point', 'created_at' => $now, 'updated_at' => $now],
-            ['nama_kategori' => 'Alat Perkabelan', 'deskripsi' => 'Kabel LAN, crimping tool, tester', 'created_at' => $now, 'updated_at' => $now],
-            ['nama_kategori' => 'Multimedia', 'deskripsi' => 'Proyektor dan perangkat multimedia', 'created_at' => $now, 'updated_at' => $now],
+        User::create([
+            'nis_nip' => '2526001',
+            'name' => 'Siswa Satu',
+            'email' => 'siswa1@simlab.test',
+            'password' => 'password',
+            'role' => 'siswa',
+        ]);
+
+        User::create([
+            'nis_nip' => '2526002',
+            'name' => 'Siswa Dua',
+            'email' => 'siswa2@simlab.test',
+            'password' => 'lia123',
+            'role' => 'siswa',
         ]);
     }
 }
