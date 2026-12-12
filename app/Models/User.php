@@ -22,8 +22,12 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-    protected function casts(): array
+    protected function casts(): arraypublic function peminjamans()
+{
+    return $this->hasMany(Peminjaman::class);
+}
     {
+        
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
