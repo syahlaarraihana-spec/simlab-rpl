@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminPeminjamanController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\ProfileController;
@@ -22,6 +23,11 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:laboran'])->group(function () {
     Route::resource('barang', BarangController::class);
+
+    Route::get('/admin/peminjaman', [AdminPeminjamanController::class, 'index'])->name('admin.peminjaman.index');
+    Route::patch('/admin/peminjaman/{id}/approve', [AdminPeminjamanController::class, 'approve'])->name('admin.peminjaman.approve');
+    Route::patch('/admin/peminjaman/{id}/reject', [AdminPeminjamanController::class, 'reject'])->name('admin.peminjaman.reject');
+    Route::patch('/admin/peminjaman/{id}/return', [AdminPeminjamanController::class, 'returnItem'])->name('admin.peminjaman.return');
 });
 
 Route::middleware(['auth', 'role:siswa'])->group(function () {
