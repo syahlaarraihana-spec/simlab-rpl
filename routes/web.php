@@ -13,7 +13,9 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return auth()->user()->role === 'laboran'
+        ? redirect()->route('admin.peminjaman.index')
+        : redirect()->route('katalog.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
