@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SiswaPeminjamanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,6 +22,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:laboran'])->group(function () {
     Route::resource('barang', BarangController::class);
+});
+
+Route::middleware(['auth', 'role:siswa'])->group(function () {
+    Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
+    Route::post('/peminjaman', [SiswaPeminjamanController::class, 'store'])->name('peminjaman.store');
+    Route::get('/riwayat-pinjam', [SiswaPeminjamanController::class, 'index'])->name('riwayat.index');
 });
 
 require __DIR__ . '/auth.php';
