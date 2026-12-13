@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminPeminjamanController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiswaPeminjamanController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,8 @@ Route::middleware(['auth', 'role:laboran'])->group(function () {
     Route::patch('/admin/peminjaman/{id}/approve', [AdminPeminjamanController::class, 'approve'])->name('admin.peminjaman.approve');
     Route::patch('/admin/peminjaman/{id}/reject', [AdminPeminjamanController::class, 'reject'])->name('admin.peminjaman.reject');
     Route::patch('/admin/peminjaman/{id}/return', [AdminPeminjamanController::class, 'returnItem'])->name('admin.peminjaman.return');
+
+    Route::get('/admin/laporan/pdf', [LaporanController::class, 'cetakPdf'])->name('admin.laporan.pdf');
 });
 
 Route::middleware(['auth', 'role:siswa'])->group(function () {
